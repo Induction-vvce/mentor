@@ -15,14 +15,24 @@
       margin-bottom: 20px;
       color: #2c3e50;
     }
-    table {
-      width: 95%;
-      margin: auto;
-      border-collapse: collapse;
+    .main-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+    .team-block {
       background: #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
       border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
       overflow: hidden;
+      width: 100%;
+      max-width: 400px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
     }
     th, td {
       padding: 12px;
@@ -32,6 +42,7 @@
     th {
       background: #34495e;
       color: white;
+      white-space: nowrap;
     }
     tr:nth-child(even) {
       background: #f9f9f9;
@@ -47,109 +58,228 @@
     a:hover {
       text-decoration: underline;
     }
+    @media (max-width: 768px) {
+      .team-block {
+        max-width: none;
+      }
+    }
   </style>
 </head>
 <body>
 
   <h2>Mentor List (Student Induction Programme 2025–26)</h2>
 
-  <table>
-    <tr>
-      <th>Team</th>
-      <th>Mentor</th>
-      <th>Contact</th>
-    </tr>
+  <div class="main-container">
+    <div class="team-block">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Mentor</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TEAM 1A (CS)</td><td><a href="attendance.html?team=1A&mentor=Bhuvaneshwari">Prof. Bhuvaneshwari</a></td><td>9487573583</td></tr>
+          <tr><td>TEAM 1B (AIML)</td><td><a href="attendance.html?team=1B&mentor=Pramila">Dr. Pramila R M</a></td><td>7829141687</td></tr>
+          <tr><td>TEAM 1C (EC)</td><td><a href="attendance.html?team=1C&mentor=Harshitha">Prof. Harshitha K</a></td><td>9035701503</td></tr>
+          <tr><td>TEAM 1D (EE)</td><td><a href="attendance.html?team=1D&mentor=Upanya">Prof. Upanya M</a></td><td>9538403006</td></tr>
+          <tr><td>TEAM 1E (ME)</td><td><a href="attendance.html?team=1E&mentor=Mamatha">Prof. Mamatha Y P</a></td><td>9108363807</td></tr>
+          <tr><td>TEAM 1F (CV)</td><td><a href="attendance.html?team=1F&mentor=Raghavendra">Prof. Raghavendra S Sanganikar</a></td><td>9742934147</td></tr>
+          <tr><td>TEAM 1G (CS)</td><td><a href="attendance.html?team=1G&mentor=ShilpaR">Prof. Shilpa R</a></td><td>9964054333</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <!-- TEAM 1 -->
-    <tr><td>TEAM 1A (CS)</td><td><a href="attendance.html?team=1A&mentor=Bhuvaneshwari">Prof. Bhuvaneshwari</a></td><td>9487573583</td></tr>
-    <tr><td>TEAM 1B (AIML)</td><td><a href="attendance.html?team=1B&mentor=Pramila">Dr. Pramila R M</a></td><td>7829141687</td></tr>
-    <tr><td>TEAM 1C (EC)</td><td><a href="attendance.html?team=1C&mentor=Harshitha">Prof. Harshitha K</a></td><td>9035701503</td></tr>
-    <tr><td>TEAM 1D (EE)</td><td><a href="attendance.html?team=1D&mentor=Upanya">Prof. Upanya M</a></td><td>9538403006</td></tr>
-    <tr><td>TEAM 1E (ME)</td><td><a href="attendance.html?team=1E&mentor=Mamatha">Prof. Mamatha Y P</a></td><td>9108363807</td></tr>
-    <tr><td>TEAM 1F (CV)</td><td><a href="attendance.html?team=1F&mentor=Raghavendra">Prof. Raghavendra S Sanganikar</a></td><td>9742934147</td></tr>
-    <tr><td>TEAM 1G (CS)</td><td><a href="attendance.html?team=1G&mentor=ShilpaR">Prof. Shilpa R</a></td><td>9964054333</td></tr>
+    <div class="team-block">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Mentor</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TEAM 2A (AIML)</td><td><a href="attendance.html?team=2A&mentor=Arpitha">Prof. Arpitha M S</a></td><td>7026578004</td></tr>
+          <tr><td>TEAM 2B (EC)</td><td><a href="attendance.html?team=2B&mentor=Kavyashree">Prof. Kavyashree</a></td><td>9900324274</td></tr>
+          <tr><td>TEAM 2C (CS)</td><td><a href="attendance.html?team=2C&mentor=AishwaryaM">Prof. Aishwarya M</a></td><td>9342156656</td></tr>
+          <tr><td>TEAM 2D (ME)</td><td><a href="attendance.html?team=2D&mentor=VinodB">Dr. Vinod B</a></td><td>9741705003</td></tr>
+          <tr><td>TEAM 2E (CV)</td><td><a href="attendance.html?team=2E&mentor=ShilpaBS">Dr. Shilpa B S</a></td><td>8762204859</td></tr>
+          <tr><td>TEAM 2F (CS)</td><td><a href="attendance.html?team=2F&mentor=Niranjan">Prof. Niranjan S Sarja</a></td><td>9900061151</td></tr>
+          <tr><td>TEAM 2G (EC)</td><td><a href="attendance.html?team=2G&mentor=Tejaswini">Prof. Tejaswini</a></td><td>8217279156</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <!-- TEAM 2 -->
-    <tr><td>TEAM 2A (AIML)</td><td><a href="attendance.html?team=2A&mentor=Arpitha">Prof. Arpitha M S</a></td><td>7026578004</td></tr>
-    <tr><td>TEAM 2B (EC)</td><td><a href="attendance.html?team=2B&mentor=Kavyashree">Prof. Kavyashree</a></td><td>9900324274</td></tr>
-    <tr><td>TEAM 2C (CS)</td><td><a href="attendance.html?team=2C&mentor=AishwaryaM">Prof. Aishwarya M</a></td><td>9342156656</td></tr>
-    <tr><td>TEAM 2D (ME)</td><td><a href="attendance.html?team=2D&mentor=VinodB">Dr. Vinod B</a></td><td>9741705003</td></tr>
-    <tr><td>TEAM 2E (CV)</td><td><a href="attendance.html?team=2E&mentor=ShilpaBS">Dr. Shilpa B S</a></td><td>8762204859</td></tr>
-    <tr><td>TEAM 2F (CS)</td><td><a href="attendance.html?team=2F&mentor=Niranjan">Prof. Niranjan S Sarja</a></td><td>9900061151</td></tr>
-    <tr><td>TEAM 2G (EC)</td><td><a href="attendance.html?team=2G&mentor=Tejaswini">Prof. Tejaswini</a></td><td>8217279156</td></tr>
+    <div class="team-block">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Mentor</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TEAM 3A (AIML)</td><td><a href="attendance.html?team=3A&mentor=Kruthika">Prof. Kruthika S G</a></td><td>9945288040</td></tr>
+          <tr><td>TEAM 3B (ME)</td><td><a href="attendance.html?team=3B&mentor=Ravi">Dr. K S Ravi</a></td><td>9986413977</td></tr>
+          <tr><td>TEAM 3C (CS)</td><td><a href="attendance.html?team=3C&mentor=Cauvery">Prof. Cauvery</a></td><td>8618759417</td></tr>
+          <tr><td>TEAM 3D (AIML)</td><td><a href="attendance.html?team=3D&mentor=DivyaRashmi">Dr. Divya Rashmi S V</a></td><td>9480155575</td></tr>
+          <tr><td>TEAM 3E (CS)</td><td><a href="attendance.html?team=3E&mentor=Gowrishankar">Prof. Gowrishankar</a></td><td>9886219793</td></tr>
+          <tr><td>TEAM 3F (EC)</td><td><a href="attendance.html?team=3F&mentor=AishwaryaJ">Prof. Aishwarya J</a></td><td>8970239915</td></tr>
+          <tr><td>TEAM 3G (CS)</td><td><a href="attendance.html?team=3G&mentor=NoorFathima">Prof. Noor Fathima F</a></td><td>8197935748</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="team-block">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Mentor</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TEAM 4A (CS)</td><td><a href="attendance.html?team=4A&mentor=Manasa">Prof. Manasa M R</a></td><td>8095764082</td></tr>
+          <tr><td>TEAM 4B (EC)</td><td><a href="attendance.html?team=4B&mentor=GaneshHS">Prof. Ganesh H S</a></td><td>9964944390</td></tr>
+          <tr><td>TEAM 4C (AIML)</td><td><a href="attendance.html?team=4C&mentor=Padmapriya">Dr. Padmapriya P</a></td><td>8884004453</td></tr>
+          <tr><td>TEAM 4D (ME)</td><td><a href="attendance.html?team=4D&mentor=GaneshBB">Dr. Ganesh B B</a></td><td>9964050711</td></tr>
+          <tr><td>TEAM 4E (EC)</td><td><a href="attendance.html?team=4E&mentor=Prafulla">Prof. Prafulla</a></td><td>7795387687</td></tr>
+          <tr><td>TEAM 4F (CS)</td><td><a href="attendance.html?team=4F&mentor=Prakasha">Dr. Prakasha K N</a></td><td>9164424859</td></tr>
+          <tr><td>TEAM 4G (CS)</td><td><a href="attendance.html?team=4G&mentor=Anand">Dr. Anand</a></td><td>9945291019</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="team-block">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Mentor</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TEAM 5A (EE)</td><td><a href="attendance.html?team=5A&mentor=Rakshith">Prof. Rakshith P</a></td><td>9538655087</td></tr>
+          <tr><td>TEAM 5B (CS)</td><td><a href="attendance.html?team=5B&mentor=TejHiremath">Dr. Tej Hiremath</a></td><td>7676908311</td></tr>
+          <tr><td>TEAM 5C (AIML)</td><td><a href="attendance.html?team=5C&mentor=SanthoshR">Prof. Santhosh R</a></td><td>9731193310</td></tr>
+          <tr><td>TEAM 5D (CS)</td><td><a href="attendance.html?team=5D&mentor=SumaPB">Dr. Suma P B</a></td><td>9481327252</td></tr>
+          <tr><td>TEAM 5E (CS)</td><td><a href="attendance.html?team=5E&mentor=AishwaryaT">Prof. Aishwarya T</a></td><td>7899982751</td></tr>
+          <tr><td>TEAM 5F (CS)</td><td><a href="attendance.html?team=5F&mentor=Gagana">Prof. Gagana</a></td><td>7348817082</td></tr>
+          <tr><td>TEAM 5G (CS)</td><td><a href="attendance.html?team=5G&mentor=PriyankaMohan">Prof. Priyanka Mohan</a></td><td>9482848467</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <!-- TEAM 3 -->
-    <tr><td>TEAM 3A (AIML)</td><td><a href="attendance.html?team=3A&mentor=Kruthika">Prof. Kruthika S G</a></td><td>9945288040</td></tr>
-    <tr><td>TEAM 3B (ME)</td><td><a href="attendance.html?team=3B&mentor=Ravi">Dr. K S Ravi</a></td><td>9986413977</td></tr>
-    <tr><td>TEAM 3C (CS)</td><td><a href="attendance.html?team=3C&mentor=Cauvery">Prof. Cauvery</a></td><td>8618759417</td></tr>
-    <tr><td>TEAM 3D (AIML)</td><td><a href="attendance.html?team=3D&mentor=DivyaRashmi">Dr. Divya Rashmi S V</a></td><td>9480155575</td></tr>
-    <tr><td>TEAM 3E (CS)</td><td><a href="attendance.html?team=3E&mentor=Gowrishankar">Prof. Gowrishankar</a></td><td>9886219793</td></tr>
-    <tr><td>TEAM 3F (EC)</td><td><a href="attendance.html?team=3F&mentor=AishwaryaJ">Prof. Aishwarya J</a></td><td>8970239915</td></tr>
-    <tr><td>TEAM 3G (CS)</td><td><a href="attendance.html?team=3G&mentor=NoorFathima">Prof. Noor Fathima F</a></td><td>8197935748</td></tr>
+    <div class="team-block">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Mentor</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TEAM 6A (AIML)</td><td><a href="attendance.html?team=6A&mentor=Pallavi">Prof. Pallavi M K</a></td><td>8884361681</td></tr>
+          <tr><td>TEAM 6B (CS)</td><td><a href="attendance.html?team=6B&mentor=Veeranayaka">Dr. Veeranayaka</a></td><td>7204172057</td></tr>
+          <tr><td>TEAM 6C (CS)</td><td><a href="attendance.html?team=6C&mentor=DeepaAcharya">Prof. Deepa R Acharya</a></td><td>8951266217</td></tr>
+          <tr><td>TEAM 6D (CS)</td><td><a href="attendance.html?team=6D&mentor=GovindaRaju">Prof. Govinda Raju R</a></td><td>8970408186</td></tr>
+          <tr><td>TEAM 6E (CS)</td><td><a href="attendance.html?team=6E&mentor=SowmyaK">Prof. Sowmya K</a></td><td>9148136494</td></tr>
+          <tr><td>TEAM 6F (CS)</td><td><a href="attendance.html?team=6F&mentor=KiranPaul">Prof. Kiran Paul P</a></td><td>7406775697</td></tr>
+          <tr><td>TEAM 6G (CS)</td><td><a href="attendance.html?team=6G&mentor=RahulM">Prof. Rahul Munavalli</a></td><td>7829307101</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <!-- TEAM 4 -->
-    <tr><td>TEAM 4A (CS)</td><td><a href="attendance.html?team=4A&mentor=Manasa">Prof. Manasa M R</a></td><td>8095764082</td></tr>
-    <tr><td>TEAM 4B (EC)</td><td><a href="attendance.html?team=4B&mentor=GaneshHS">Prof. Ganesh H S</a></td><td>9964944390</td></tr>
-    <tr><td>TEAM 4C (AIML)</td><td><a href="attendance.html?team=4C&mentor=Padmapriya">Dr. Padmapriya P</a></td><td>8884004453</td></tr>
-    <tr><td>TEAM 4D (ME)</td><td><a href="attendance.html?team=4D&mentor=GaneshBB">Dr. Ganesh B B</a></td><td>9964050711</td></tr>
-    <tr><td>TEAM 4E (EC)</td><td><a href="attendance.html?team=4E&mentor=Prafulla">Prof. Prafulla</a></td><td>7795387687</td></tr>
-    <tr><td>TEAM 4F (CS)</td><td><a href="attendance.html?team=4F&mentor=Prakasha">Dr. Prakasha K N</a></td><td>9164424859</td></tr>
-    <tr><td>TEAM 4G (CS)</td><td><a href="attendance.html?team=4G&mentor=Anand">Dr. Anand</a></td><td>9945291019</td></tr>
+    <div class="team-block">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Mentor</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TEAM 7A (CS)</td><td><a href="attendance.html?team=7A&mentor=AjithKumar">Prof. Ajith Kumar</a></td><td>9611237743</td></tr>
+          <tr><td>TEAM 7B (EC)</td><td><a href="attendance.html?team=7B&mentor=Shivashankar">Dr. Shivashankar C</a></td><td>9035272662</td></tr>
+          <tr><td>TEAM 7C (CS)</td><td><a href="attendance.html?team=7C&mentor=VinayakHegde">Dr. Vinayak Hegde</a></td><td>9380821909</td></tr>
+          <tr><td>TEAM 7D (CS)</td><td><a href="attendance.html?team=7D&mentor=Vrushabendra">Dr. Vrushabendra B</a></td><td>8762897646</td></tr>
+          <tr><td>TEAM 7E (CS)</td><td><a href="attendance.html?team=7E&mentor=KiranKumar">Dr. Kiran Kumar M</a></td><td>9743030208</td></tr>
+          <tr><td>TEAM 7F (EC)</td><td><a href="attendance.html?team=7F&mentor=Srikantamurthy">Dr. Srikantamurthy N</a></td><td>9741089853</td></tr>
+          <tr><td>TEAM 7G (EC)</td><td><a href="attendance.html?team=7G&mentor=MeghanaS">Prof. Meghana S</a></td><td>8105862448</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="team-block">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Mentor</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TEAM 8A (AIML)</td><td><a href="attendance.html?team=8A&mentor=Dileep">Dr. Dileep C S</a></td><td>9844741506</td></tr>
+          <tr><td>TEAM 8B (EC)</td><td><a href="attendance.html?team=8B&mentor=Shwetha">Dr. Shwetha H T</a></td><td>8496844414</td></tr>
+          <tr><td>TEAM 8C (CSE)</td><td><a href="attendance.html?team=8C&mentor=KarthikR">Prof. Karthik R</a></td><td>9900237686</td></tr>
+          <tr><td>TEAM 8D (EE)</td><td><a href="attendance.html?team=8D&mentor=Sriraj">Dr. M A Sriraj</a></td><td>9242148306</td></tr>
+          <tr><td>TEAM 8E (CS)</td><td><a href="attendance.html?team=8E&mentor=Prasad">Dr. Prasad M R</a></td><td>9900219476</td></tr>
+          <tr><td>TEAM 8F (CS)</td><td><a href="attendance.html?team=8F&mentor=Arunkumar">Dr. Arunkumar N</a></td><td>9591511009</td></tr>
+          <tr><td>TEAM 8G</td><td><a href="attendance.html?team=8G&mentor=Khalid">Dr. Khalid Imran</a></td><td>9845835938</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <!-- TEAM 5 -->
-    <tr><td>TEAM 5A (EE)</td><td><a href="attendance.html?team=5A&mentor=Rakshith">Prof. Rakshith P</a></td><td>9538655087</td></tr>
-    <tr><td>TEAM 5B (CS)</td><td><a href="attendance.html?team=5B&mentor=TejHiremath">Dr. Tej Hiremath</a></td><td>7676908311</td></tr>
-    <tr><td>TEAM 5C (AIML)</td><td><a href="attendance.html?team=5C&mentor=SanthoshR">Prof. Santhosh R</a></td><td>9731193310</td></tr>
-    <tr><td>TEAM 5D (CS)</td><td><a href="attendance.html?team=5D&mentor=SumaPB">Dr. Suma P B</a></td><td>9481327252</td></tr>
-    <tr><td>TEAM 5E (CS)</td><td><a href="attendance.html?team=5E&mentor=AishwaryaT">Prof. Aishwarya T</a></td><td>7899982751</td></tr>
-    <tr><td>TEAM 5F (CS)</td><td><a href="attendance.html?team=5F&mentor=Gagana">Prof. Gagana</a></td><td>7348817082</td></tr>
-    <tr><td>TEAM 5G (CS)</td><td><a href="attendance.html?team=5G&mentor=PriyankaMohan">Prof. Priyanka Mohan</a></td><td>9482848467</td></tr>
+    <div class="team-block">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Mentor</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TEAM 9A</td><td><a href="attendance.html?team=9A&mentor=Jayanthkumar">Dr. Jayanthkumar A Rathod</a></td><td>9880636747</td></tr>
+          <tr><td>TEAM 9B</td><td><a href="attendance.html?team=9B&mentor=Paramesha">Dr. Paramesha K</a></td><td>9972765277</td></tr>
+          <tr><td>TEAM 9C</td><td><a href="attendance.html?team=9C&mentor=Lingegowda">Dr. N S Lingegowda</a></td><td>9845790255</td></tr>
+          <tr><td>TEAM 9D</td><td><a href="attendance.html?team=9D&mentor=Thammegowda">Prof. Thammegowda</a></td><td>9964024930</td></tr>
+          <tr><td>TEAM 9E</td><td><a href="attendance.html?team=9E&mentor=Nischitha">Prof. Nischitha G</a></td><td>9741077854</td></tr>
+          <tr><td>TEAM 9F</td><td><a href="attendance.html?team=9F&mentor=Likitha">Prof. Likitha B</a></td><td>9731834503</td></tr>
+          <tr><td>TEAM 9G</td><td><a href="attendance.html?team=9G&mentor=Gaurav">Prof. Gaurav P R</a></td><td>9986630084</td></tr>
+        </tbody>
+      </table>
+    </div>
 
-    <!-- TEAM 6 -->
-    <tr><td>TEAM 6A (AIML)</td><td><a href="attendance.html?team=6A&mentor=Pallavi">Prof. Pallavi M K</a></td><td>8884361681</td></tr>
-    <tr><td>TEAM 6B (CS)</td><td><a href="attendance.html?team=6B&mentor=Veeranayaka">Dr. Veeranayaka</a></td><td>7204172057</td></tr>
-    <tr><td>TEAM 6C (CS)</td><td><a href="attendance.html?team=6C&mentor=DeepaAcharya">Prof. Deepa R Acharya</a></td><td>8951266217</td></tr>
-    <tr><td>TEAM 6D (CS)</td><td><a href="attendance.html?team=6D&mentor=GovindaRaju">Prof. Govinda Raju R</a></td><td>8970408186</td></tr>
-    <tr><td>TEAM 6E (CS)</td><td><a href="attendance.html?team=6E&mentor=SowmyaK">Prof. Sowmya K</a></td><td>9148136494</td></tr>
-    <tr><td>TEAM 6F (CS)</td><td><a href="attendance.html?team=6F&mentor=KiranPaul">Prof. Kiran Paul P</a></td><td>7406775697</td></tr>
-    <tr><td>TEAM 6G (CS)</td><td><a href="attendance.html?team=6G&mentor=RahulM">Prof. Rahul Munavalli</a></td><td>7829307101</td></tr>
-
-    <!-- TEAM 7 -->
-    <tr><td>TEAM 7A (CS)</td><td><a href="attendance.html?team=7A&mentor=AjithKumar">Prof. Ajith Kumar</a></td><td>9611237743</td></tr>
-    <tr><td>TEAM 7B (EC)</td><td><a href="attendance.html?team=7B&mentor=Shivashankar">Dr. Shivashankar C</a></td><td>9035272662</td></tr>
-    <tr><td>TEAM 7C (CS)</td><td><a href="attendance.html?team=7C&mentor=VinayakHegde">Dr. Vinayak Hegde</a></td><td>9380821909</td></tr>
-    <tr><td>TEAM 7D (CS)</td><td><a href="attendance.html?team=7D&mentor=Vrushabendra">Dr. Vrushabendra B</a></td><td>8762897646</td></tr>
-    <tr><td>TEAM 7E (CS)</td><td><a href="attendance.html?team=7E&mentor=KiranKumar">Dr. Kiran Kumar M</a></td><td>9743030208</td></tr>
-    <tr><td>TEAM 7F (EC)</td><td><a href="attendance.html?team=7F&mentor=Srikantamurthy">Dr. Srikantamurthy N</a></td><td>9741089853</td></tr>
-    <tr><td>TEAM 7G (EC)</td><td><a href="attendance.html?team=7G&mentor=MeghanaS">Prof. Meghana S</a></td><td>8105862448</td></tr>
-
-    <!-- TEAM 8 -->
-    <tr><td>TEAM 8A (AIML)</td><td><a href="attendance.html?team=8A&mentor=Dileep">Dr. Dileep C S</a></td><td>9844741506</td></tr>
-    <tr><td>TEAM 8B (EC)</td><td><a href="attendance.html?team=8B&mentor=Shwetha">Dr. Shwetha H T</a></td><td>8496844414</td></tr>
-    <tr><td>TEAM 8C (CSE)</td><td><a href="attendance.html?team=8C&mentor=KarthikR">Prof. Karthik R</a></td><td>9900237686</td></tr>
-    <tr><td>TEAM 8D (EE)</td><td><a href="attendance.html?team=8D&mentor=Sriraj">Dr. M A Sriraj</a></td><td>9242148306</td></tr>
-    <tr><td>TEAM 8E (CS)</td><td><a href="attendance.html?team=8E&mentor=Prasad">Dr. Prasad M R</a></td><td>9900219476</td></tr>
-    <tr><td>TEAM 8F (CS)</td><td><a href="attendance.html?team=8F&mentor=Arunkumar">Dr. Arunkumar N</a></td><td>9591511009</td></tr>
-    <tr><td>TEAM 8G</td><td><a href="attendance.html?team=8G&mentor=Khalid">Dr. Khalid Imran</a></td><td>9845835938</td></tr>
-
-    <!-- TEAM 9 -->
-    <tr><td>TEAM 9A</td><td><a href="attendance.html?team=9A&mentor=Jayanthkumar">Dr. Jayanthkumar A Rathod</a></td><td>9880636747</td></tr>
-    <tr><td>TEAM 9B</td><td><a href="attendance.html?team=9B&mentor=Paramesha">Dr. Paramesha K</a></td><td>9972765277</td></tr>
-    <tr><td>TEAM 9C</td><td><a href="attendance.html?team=9C&mentor=Lingegowda">Dr. N S Lingegowda</a></td><td>9845790255</td></tr>
-    <tr><td>TEAM 9D</td><td><a href="attendance.html?team=9D&mentor=Thammegowda">Prof. Thammegowda</a></td><td>9964024930</td></tr>
-    <tr><td>TEAM 9E</td><td><a href="attendance.html?team=9E&mentor=Nischitha">Prof. Nischitha G</a></td><td>9741077854</td></tr>
-    <tr><td>TEAM 9F</td><td><a href="attendance.html?team=9F&mentor=Likitha">Prof. Likitha B</a></td><td>9731834503</td></tr>
-    <tr><td>TEAM 9G</td><td><a href="attendance.html?team=9G&mentor=Gaurav">Prof. Gaurav P R</a></td><td>9986630084</td></tr>
-
-    <!-- TEAM 10 -->
-    <tr><td>TEAM 10A</td><td><a href="attendance.html?team=10A&mentor=Rashmi">Prof. Rashmi K R</a></td><td>9886867826</td></tr>
-    <tr><td>TEAM 10B</td><td><a href="attendance.html?team=10B&mentor=Sreedevi">Prof. Sreedevi K C</a></td><td>9448219824</td></tr>
-    <tr><td>TEAM 10C</td><td><a href="attendance.html?team=10C&mentor=Guruprasad">Prof. Guruprasad H S</a></td><td>9916330117</td></tr>
-    <tr><td>TEAM 10D</td><td><a href="attendance.html?team=10D&mentor=Nagaraj">Prof. Nagaraj Pujari</a></td><td>9986203167</td></tr>
-    <tr><td>TEAM 10E</td><td><a href="attendance.html?team=10E&mentor=ShilpaShetty">Prof. Shilpa Shetty</a></td><td>9448492706</td></tr>
-    <tr><td>TEAM 10F</td><td><a href="attendance.html?team=10F&mentor=Shashank">Prof. Shashank G S</a></td><td>9740159279</td></tr>
-    <tr><td>TEAM 10G</td><td><a href="attendance.html?team=10G&mentor=Ramesh">Prof. Ramesh P</a></td><td>9986634535</td></tr>
-  </table>
+    <div class="team-block">
+      <table>
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Mentor</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TEAM 10A</td><td><a href="attendance.html?team=10A&mentor=Rashmi">Prof. Rashmi K R</a></td><td>9886867826</td></tr>
+          <tr><td>TEAM 10B</td><td><a href="attendance.html?team=10B&mentor=Sreedevi">Prof. Sreedevi K C</a></td><td>9448219824</td></tr>
+          <tr><td>TEAM 10C</td><td><a href="attendance.html?team=10C&mentor=Guruprasad">Prof. Guruprasad H S</a></td><td>9916330117</td></tr>
+          <tr><td>TEAM 10D</td><td><a href="attendance.html?team=10D&mentor=Nagaraj">Prof. Nagaraj Pujari</a></td><td>9986203167</td></tr>
+          <tr><td>TEAM 10E</td><td><a href="attendance.html?team=10E&mentor=ShilpaShetty">Prof. Shilpa Shetty</a></td><td>9448492706</td></tr>
+          <tr><td>TEAM 10F</td><td><a href="attendance.html?team=10F&mentor=Shashank">Prof. Shashank G S</a></td><td>9740159279</td></tr>
+          <tr><td>TEAM 10G</td><td><a href="attendance.html?team=10G&mentor=Ramesh">Prof. Ramesh P</a></td><td>9986634535</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 
 </body>
 </html>
