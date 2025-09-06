@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Attendance Sheet</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 20px;
+      color: #333;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+    h3 {
+      text-align: center;
+      margin-top: 10px;
+      color: #555;
+    }
+    table {
+      width: 95%;
+      margin: auto;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background: #34495e;
+      color: white;
+      white-space: nowrap;
+    }
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+    tr:hover {
+      background: #f1f7fd;
+    }
+    select {
+      width: 100%;
+      padding: 6px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    td:first-child {
+      text-align: left;
+      font-weight: 500;
+    }
+    .total {
+      font-weight: bold;
+      color: #28a745;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 id="page-title">Student Attendance Sheet</h2>
+  <h3 id="mentor-info"></h3>
+
+  <table>
+    <thead id="table-header"></thead>
+    <tbody id="attendance-body"></tbody>
+  </table>
+
+  <script>
+    // Get parameters from the URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const teamName = urlParams.get('team');
+    const mentorName = urlParams.get('mentor');
+
+    // Update the page titles
+    if (teamName && mentorName) {
+      document.getElementById('page-title').textContent = `Attendance for Team ${teamName.toUpperCase()}`;
+      document.getElementById('mentor-info').textContent = `Mentor: ${mentorName.replace(/([A-Z])/g, ' $1').trim()}`;
+    }
+
+    // Data structure to hold student lists for multiple mentors
+    // Add more lists here as needed, using the mentor's name from latest1.html as the key.
+    const mentorStudentLists = {
+        'Bhuvaneshwari': [
+    "A MANASA",
+    "A PRAKRUTI REDDY",
+    "AADYA M",
+    "ABHEESHT KRISHNA PRASAD SHARMA",
+    "ABHIRAM B S",
+    "ABHIVISHNU N",
+    "ADHVI H C",
+    "ADITYA",
+    "ADITYA ANILKUMAR PATIL",
+    "AISHWARYA",
+    "AISHWARYA B",
+    "AISHWARYA KAMAL",
+    "AISHWARYA M",
+    "AISHWARYA M GOWDA",
+    "AKASHA",
+    "AKBAR H KADURU",
+    "AKUL P YADAV",
+    "ALAMURU SARATH KUMAR REDDY",
+    "AMIT KASHYAP",
+    "AMRUTHA M E"
+],'Pramila': [
+    "ABHAY SHEKAR M S",
+    "ACHYUTH V KOMARLU",
+    "ADITYA P S",
+    "ADITYA PADHMA",
+    "ADITYA SADASHIV HEGGALAGI",
+    "ADVAITH V PRASAD",
+    "AKSHAY R",
+    "AMRUTA YALLAPPA ABBAI",
+    "AMRUTHA M PATEL",
+    "ANUPAMA",
+    "AREEBA KULSUM",
+    "ARPITHA H K",
+    "ARYA DRUPAD",
+    "BALASUBRAMANYA B",
+    "BHOOMIKA H S",
+    "BHOOMIKA M",
+    "BIDDAPPA M S",
+    "C SRUJAN GOWDA",
+    "C T PAVAN",
+    "CHAMAN P S"
+],'Harshitha': [
+    "A SRI BALAJI",
+    "ABHIGNA JAYAKER E M",
+    "ABHISHEK D R",
+    "ABHISHEK G RAO",
+    "AJITH S BHARADWAJ",
+    "AMULYA M",
+    "AMULYA M K",
+    "ANANYA M",
+    "ANU REDDY B",
+    "ANVEEKSHA H R",
+    "ARSATH AHMED Z",
+    "ARUN G",
+    "ARUNKUMARA H D",
+    "ASHRAY K S",
+    "ASHWINI RAJESH MOGER",
+    "B K M SHRAVANI",
+    "B PREKSHA DIXTH",
+    "B R CHINMAY",
+    "BHARATH KUMAR A",
+    "BHARATH P"
+],'Upanya': [
+    "ADHYA NISHVI S",
+    "ANANYA K S",
+    "AVISHKA R",
+    "CHAITRA V",
+    "DEEPA HADALAGERI",
+    "DHEERAJ H R",
+    "DIVEESH BALAJI V",
+    "GANAVI",
+    "HARISH G R",
+    "IMPANA H N",
+    "LIKHITHA C K",
+    "MANU S",
+    "MOHITH ASHWIN K",
+    "NIKHITHA R",
+    "NINAAD R",
+    "NISARGA R",
+    "NISHANTH S",
+    "P SARAGINI",
+    "POORVIKASUMA",
+    "PREETHAM L"
+],'Mamatha': [
+    "ABHINAV M S",
+    "ADITHYA SINGH N R",
+    "ASHITH KUMAR GOWDA",
+    "BHARAT BS",
+    "CHANDAN KUMAR N",
+    "CHANDRASHEKHAR H N",
+    "CHETHAN S",
+    "CHIRAYU G",
+    "DARPAN S",
+    "DEVENDRA M",
+    "DHANU PRASAD K M",
+    "DHANUSH GOWDA R",
+    "DHANUSH M",
+    "GANAVI P",
+    "GANESH H S",
+    "GANESH M",
+    "GRIHITHESH G",
+    "GURUCHARAN S M",
+    "HARISH",
+    "HARSHAVARDHANA"
+],
+'Raghavendra': [
+    "AKHIL K M",
+    "ANISH NAIR M",
+    "ANSHUL P MITHRA",
+    "ANUSHA H G",
+    "ARJUN A BORAIAH",
+    "ARYA S G",
+    "BANEET BOJANNA C S",
+    "CHAITHANYA M",
+    "CHAITHRA V B",
+    "CHANDANA G",
+    "CHETHAN N M",
+    "CHINMAY H V",
+    "DEEPAK S",
+    "DHANUSH H V",
+    "DILEEP",
+    "GOWTHAM S B",
+    "GYAN V K",
+    "HARSHAVARDHAN M",
+    "HEMANTH S",
+    "INCHARA B R",
+    "KAVYA D"
+],
+'ShilpaR': [
+    "AMRUTHA S",
+    "AMULYA A",
+    "AMULYA DIVAKAR",
+    "AMULYA G",
+    "AMULYA H S",
+    "ANANYA M A",
+    "ANANYA S",
+    "ANANYA V M",
+    "ANANYA Y K",
+    "ANIRUDDH M",
+    "ANIRUDH M V",
+    "ANISH M S",
+    "ANISH S KUMAR",
+    "ANJALI D S",
+    "ANKITA",
+    "ANNAPOORNA N",
+    "ANUSHA D S",
+    "ANUSHA K",
+    "ANUSHREE N",
+    "ANVESHA H Y"
+],'Arpitha': [
+    "CHINMAYI M",
+    "DARSHAN K",
+    "DEEPTHI RAJ B P",
+    "DHANUSHREE B N",
+    "DHARMIK RAJESH",
+    "DIVYA LAKSHMI G",
+    "DRAVID V S",
+    "FAYIZ K H",
+    "GAGAN H V S",
+    "GHANAVI M S",
+    "GOUTHAM REDDY",
+    "GURUCHARAN M P",
+    "HAJIRA KAUSER",
+    "HAMSINI C",
+    "HARSHITH M G",
+    "HARSHITHA S UPPARA",
+    "HASHAM AYUB SHARIFF",
+    "HEMANTH KUMAR G",
+    "HEMANTH KUMAR M",
+    "IMPANA R"
+],'Kavyashree': [
+    "BHARATH S",
+    "BHAVYASHREE M S",
+    "BHOOMIKA H K",
+    "BHOOMIKA PRADEEP KUMAR",
+    "BHUVAN R",
+    "BINDU GOWDA D",
+    "C M RAKSHITHA",
+    "C N PRATHAM",
+    "CHAITRA",
+    "CHAMAN V",
+    "CHANDAN S J",
+    "CHANDANA P",
+    "CHANDRARTHA G Y",
+    "CHARITRA B R",
+    "CHETHAN N",
+    "CHETHANGOWDA B Y",
+    "CHIRAANTH PADMANABHAN S",
+    "CHRIS ZEYON PINTO",
+    "DAIVIK J",
+    "DARSHAN P"
+], 'AishwaryaM': [
+    "APEKSHA N",
+    "ARYAN SAGAR SETTY",
+    "ASHA MOHAN DODDAGOUDRA",
+    "ASHWIKA V",
+    "ATHISH SRINIVAS",
+    "AVANEESH K",
+    "AVNI D KOWDLEY",
+    "AYAAN RUMAN KHAN",
+    "AYUSH P",
+    "B G CHANDRASHEKAR",
+    "B SWAROOP",
+    "B V HARSHITH GOWDA",
+    "BHAGATH T",
+    "BHANAVI K L",
+    "BHANU PRAKASH C",
+    "BHARATH A",
+    "BHARATH M S",
+    "BHARGAVI AJJARAPU",
+    "BHARGAVI C S",
+    "BHARGAVI R"
+],'VinodB': [
+"HEMANTH G P",
+"HIMAVANTH S",
+"HITAISH KRISHNA M",
+"JISHNU J",
+"K HARSHITH KUMAR",
+"KARTHIK M PATEL",
+"KOMALA",
+"LOKJITH S",
+"M S ANUSHKA GOWDA",
+"MAHESHA M",
+"MANOJ KUMAR M",
+"MOHAMMED OMAR",
+"MONIKA V MASAL",
+"NAKUL B P",
+"NISHCHITHA V D",
+"NOAH MOHAMMED KHAN",
+"P A AIYAPPA",
+"P TEJASWINI",
+"P VIJAY KUMAR",
+"PARIKSHITH T K"
+],
+'ShilpaBS': [
+    "KAVYA M",
+    "LIKITH GOWDA V P",
+    "M G PRAMOD",
+    "MOHITH V GOWDA",
+    "N R TEJAS",
+    "NACHIKETH GOWDA D",
+    "NEHAL GOWDA R",
+    "NIKHIL GOWDA C M",
+    "PRAJWAL D",
+    "R KARAN",
+    "RASHMI R",
+    "SANIKA R",
+    "SIDDHARTH A M",
+    "SINCHANA G C",
+    "SOUNDARYA",
+    "SOWMYA",
+    "SRUJAN M",
+    "SUSHMITHA D",
+    "VARISH G R",
+    "VIDYASHREE",
+    "YASHASWINI C P",
+    "YASHASWINI P"
+],
+'Niranjan': [
+    "BHAVANA K U",
+    "BHAVANA M",
+    "BHAVANA N",
+    "BHOOMIKA S",
+    "BHOOMIKA S B",
+    "BIDDAPPA M B",
+    "BINDHU M S",
+    "BINDHUSHREE S",
+    "C KAUSHIK",
+    "C NAVYA",
+    "CHANDAN L",
+    "CHANDAN P",
+    "CHANDAN P",
+    "CHANDANA C",
+    "CHANDANA S",
+    "CHANNARAJA SWAMY M N M",
+    "CHAYA N",
+    "CHAYA R S",
+    "CHETANA NAGAPPA ANGADI",
+    "CHIDANANDA N"
+], 
+'Tejaswini': [
+    "DAYANANDA K",
+    "DHANUSH H R",
+    "DHANUSH M R",
+    "DHANUSH R",
+    "DHANUSH S KUMAR",
+    "DHRUTI D G",
+    "DIMPLE N KUMAR",
+    "DUSHYANTH PATEL B S",
+    "ESHAAN S",
+    "G HARSHITHA",
+    "GAGANASHREE G M",
+    "GANAVI B P",
+    "H C YAJATH",
+    "H P SHREYA",
+    "H S SUDARSHAN",
+    "H V SOURAV",
+    "HARSHAL L",
+    "HARSHINI",
+    "HARSHIT O U",
+    "HEMANTH N A"
+],'Kruthika': [
+    "ISHITHA C",
+    "JETTI NIRANJAN",
+    "JONATHAN MESSI",
+    "K P DARSHAN",
+    "K RACHAL THIMMAIAH",
+    "K S MANVITH",
+    "KADA ROHITH",
+    "KAPEL PANDIT",
+    "KESHAV B M",
+    "KETHAN P D",
+    "KRITHIKA K",
+    "KUSHAL PRABHU",
+    "KUSHAL S",
+    "MANASA B",
+    "MANOJ",
+    "MANOJ C S",
+    "MANOJ G S",
+    "MANOJ M",
+    "MANOJ N M",
+    "MEGHANA"
+],
+'Ravi': [
+    "PAVAN KUMAR M",
+    "PRAHALADA H M",
+    "PRAJWAL D P",
+    "PRASAD SHIVAPPA SALAGARE",
+    "PREETHAM A",
+    "PREETHAM H G",
+    "PREETHAM K",
+    "PREETHAM P",
+    "RAHUL K M",
+    "RAIHAN AHMED S",
+    "RAKSHITHA P",
+    "ROHAN C R",
+    "ROHITH SUSHANTH M",
+    "SANDESH D",
+    "SANDESH S",
+    "SHEKHAR",
+    "SHREYAS H",
+    "SHREYAS J",
+    "SKANDA N GOWDA",
+    "SKANDAN C A"
+],
+'Cauvery': [
+    "CHINMAYEE K N",
+    "CHINMAYI B C",
+    "CHINMAYI BADIGER",
+    "CHIRAG K",
+    "CHIRASH S R",
+    "DAKSH R",
+    "DARSHAN ADINATH YARANDOLI",
+    "DARSHAN H",
+    "DEEKSHA M",
+    "DEEKSHITH GOWDA B P",
+    "DEEPAK PRADHAN",
+    "DEEPIKA K",
+    "DHANUSH B GOWDA",
+    "DHANUSH K P",
+    "DHANUSH K URS",
+    "DHEEMANTH ARADHYA S",
+    "DHRUTHI S P",
+    "DIGANTH GOWDA S R",
+    "DIGANTH M",
+    "DIKSHITHGOWDA C B"
+],
+'DivyaRashmi': [
+    "MEGHANA L S",
+    "MIR TAHER ALI BAQURI",
+    "MOHAMED AZHAN FAHAD",
+    "MOHAMMED ADNAN",
+    "MOHAMMED FAWWAZ",
+    "MOHITH GOWDA M",
+    "MOKSH R JAIN",
+    "MONISH D",
+    "MUKESH PATEL",
+    "MUKTHA S",
+    "N ADARSH BALIGA",
+    "NANDANA S A",
+    "NAVEEN GOWDA S",
+    "NAVEENKUMAR N",
+    "NIDHI C S",
+    "NIDHI P N",
+    "NIHAAR NAGAVAR",
+    "NIHAR N",
+    "NIHARIKA C L",
+    "NITHIN C"
+],
+
+
+
+    };
+
+    // Dynamically select the correct student list based on the mentor's name
+    const studentNames = mentorStudentLists[mentorName] || [];
+
+    const startDate = new Date('2025-09-07');
+    const endDate = new Date('2025-09-13');
+
+    // Generate table headers
+    const headerRow = document.createElement('tr');
+    headerRow.innerHTML = '<th>Student Name</th>';
+
+    const dates = [];
+    for (let d = new Date(startDate); d <= endDate; d.setDate(d.getDate() + 1)) {
+      const dateString = d.toLocaleDateString('en-US', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      dates.push(dateString);
+      headerRow.innerHTML += `<th>${dateString}</th>`;
+    }
+    headerRow.innerHTML += '<th>Total</th>';
+    document.getElementById('table-header').appendChild(headerRow);
+
+    // Generate table rows for the students from the selected list
+    const attendanceBody = document.getElementById('attendance-body');
+    if (studentNames.length > 0) {
+      studentNames.forEach((name, index) => {
+        const studentRow = document.createElement('tr');
+        let rowHtml = `<td>${name}</td>`;
+        dates.forEach(() => {
+          rowHtml += `
+            <td>
+              <select class="attendance-select" onchange="calculateTotal(${index + 1})">
+                <option value="Absent">Absent</option>
+                <option value="Present">Present</option>
+              </select>
+            </td>
+          `;
+        });
+        rowHtml += `<td class="total" id="total-${index + 1}">0</td>`;
+        studentRow.innerHTML = rowHtml;
+        attendanceBody.appendChild(studentRow);
+      });
+    } else {
+        // Display a message if no student list is found
+        attendanceBody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No student list found for this mentor.</td></tr>';
+    }
+
+    // Function to calculate and update the total attendance
+    function calculateTotal(studentIndex) {
+      const studentRow = document.querySelector(`#attendance-body tr:nth-child(${studentIndex})`);
+      const selects = studentRow.querySelectorAll('.attendance-select');
+      let total = 0;
+      selects.forEach(select => {
+        if (select.value === 'Present') {
+          total++;
+        }
+      });
+      document.getElementById(`total-${studentIndex}`).textContent = total;
+    }
+  </script>
+
+</body>
+</html>
